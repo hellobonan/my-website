@@ -22,6 +22,7 @@ export function generateMetadata(): Metadata {
     ],
     alternates: {
       canonical: "/",
+      languages: { en: "/", "zh-CN": "/zh", "x-default": "/" },
       types: { "application/rss+xml": `${siteUrl}/feed.xml` },
     },
     referrer: "origin-when-cross-origin",

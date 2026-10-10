@@ -5,7 +5,14 @@ const siteUrl = "https://bonan.blog";
 export const metadata: Metadata = {
   title: "Bonan Zhong 钟博南 — Marketplace, Ecommerce & Seller Services Leader",
   description: "Bilingual professional biography of Bonan Zhong (钟博南), Director at Coupang and former Amazon marketplace leader with a background in medicine, regenerative medicine, biotechnology and life science.",
-  alternates: { canonical: `${siteUrl}/bonan-zhong` },
+  alternates: {
+    canonical: `${siteUrl}/bonan-zhong`,
+    languages: {
+      en: `${siteUrl}/bonan-zhong`,
+      "zh-CN": `${siteUrl}/zh/bonan-zhong`,
+      "x-default": `${siteUrl}/bonan-zhong`,
+    },
+  },
   openGraph: {
     title: "Bonan Zhong 钟博南 — Marketplace & Ecommerce Leader",
     description: "Director at Coupang · Former Amazon · Marketplace · Ecommerce · Seller Services · AI · Life Science",
