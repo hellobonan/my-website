@@ -26,6 +26,7 @@ const chineseEssayStoryIds: Record<string, string> = {
   "essay-21": "story-22",
   "essay-22": "story-23", "essay-23": "story-24", "essay-24": "story-25", "essay-25": "story-26",
   "essay-26": "story-27", "essay-27": "story-28",
+  "essay-28": "story-29", "essay-29": "story-30", "essay-30": "story-31", "essay-31": "story-32", "essay-32": "story-33",
 };
 const englishStoryEssayIds = Object.fromEntries(Object.entries(chineseEssayStoryIds).map(([essayId, storyId]) => [storyId, essayId]));
 
@@ -365,7 +366,7 @@ export default function Home() {
   const activeMapPattern = mapAreas.find((area) => area.key === mapArea)?.pattern || new RegExp(activeGlobePlace.en, "i");
   const mapStories = douyinCatalog.filter((video) => activeMapPattern.test(video.title)).sort((a, b) => b.views - a.views).slice(0, 4);
   const curatedSparks = curatedSparkUrls.map((url) => douyinCatalog.find((video) => video.url === url)).filter(Boolean);
-  const latestSparks = [...douyinCatalog].sort((a, b) => videoDate(b).getTime() - videoDate(a).getTime()).slice(0, 12);
+  const latestSparks = [...douyinCatalog].sort((a, b) => videoDate(b).getTime() - videoDate(a).getTime()).slice(0, 15);
   const filteredBooks = allBooks.filter((book) => (bookCategory === "All" || bookTheme(book.title) === bookCategory) && `${book.title} ${book.author} ${bookTheme(book.title)}`.toLowerCase().includes(bookQuery.toLowerCase())).slice().sort((a,b) => bookSort === "az" ? a.title.localeCompare(b.title) : bookSort === "za" ? b.title.localeCompare(a.title) : 0);
   const menuItems = [
     ["#top", language === "zh" ? "首页" : "Home"],
@@ -428,7 +429,7 @@ export default function Home() {
       </section>
 
       <section className="essay-salon section-pad" id="essays">
-        <div className="essay-heading"><p className="eyebrow">{language === "zh" ? "人间拾光 · 原创随笔" : "COLLECTED LIGHT · ORIGINAL STORIES"}</p><h2>{language === "zh" ? "人间拾光" : "Collected Light"}</h2><p>{language === "zh" ? `${essayCollection.length} 篇关于城市、艺术、团队、系统与日常的现场笔记。不是攻略，而是生活经过时留下的光。` : `${englishStories.length} complete stories on cities, art, teams, systems, and everyday life—each with its original image and publication date.`}</p></div>
+        <div className="essay-heading"><p className="eyebrow">{language === "zh" ? "人间拾光 · 原创随笔" : "COLLECTED LIGHT · ORIGINAL STORIES"}</p><h2>{language === "zh" ? "人间拾光" : "Collected Light"}</h2><p>{language === "zh" ? `${essayCollection.length} 篇关于城市、艺术、团队、系统与日常的现场笔记。不是攻略，而是生活经过时留下的光。` : `${englishStories.length} complete stories on cities, art, teams, systems, and everyday life—each with an accompanying image and publication date.`}</p></div>
         <div className="essay-toolbar"><div className="essay-filters" aria-label={language === "zh" ? "随笔分类" : "Story categories"}>{Object.entries(essayCategories[language]).map(([key, label]) => <button key={key} type="button" className={essayCategory === key ? "active" : ""} onClick={() => setEssayCategory(key)}>{label}<span>{key === "all" ? activeEssays.length : activeEssays.filter((essay) => essay.category === key).length}</span></button>)}</div>{language === "en" && <label className="essay-sort"><span>Publication date | 2025-2026</span><select value={essaySort} onChange={(event) => setEssaySort(event.target.value)}><option value="newest">Newest first | 2026 to 2025</option><option value="oldest">Oldest first | 2025 to 2026</option></select></label>}</div>
         <div className="essay-grid">{filteredEssays.map((essay, index) => {
           const originalIndex = Number(essay.id.slice(-2)) - 1;
